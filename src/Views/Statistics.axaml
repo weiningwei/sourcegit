@@ -163,13 +163,13 @@
                       <Border BorderThickness="0,0,0,1" BorderBrush="{DynamicResource Brush.Border2}"
                               Background="Transparent"
                               ToolTip.Tip="{Binding User}">
-                        <Grid ColumnDefinitions="26,*,72">
+                        <Grid ColumnDefinitions="26,*,Auto">
                           <v:Avatar Grid.Column="0"
                                     Width="16" Height="16"
                                     HorizontalAlignment="Center" VerticalAlignment="Center"
                                     User="{Binding User}"/>
                           <Border Grid.Column="1" Padding="4,0,8,0" ClipToBounds="True">
-                            <TextBlock Text="{Binding User.Name}" HorizontalAlignment="Left"/>
+                            <TextBlock Text="{Binding User.Name}" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis"/>
                           </Border>
                           <Border Grid.Column="2" Padding="8,0" ClipToBounds="True">
                             <TextBlock Text="{Binding Count}" HorizontalAlignment="Right"/>
@@ -210,7 +210,7 @@
       </Grid>
 
       <!-- Right -->
-      <Grid Grid.Column="1" RowDefinitions="32,*,32,*">
+      <Grid Grid.Column="1" RowDefinitions="32,*,32,*" ClipToBounds="True">
         <StackPanel Grid.Row="0" Margin="16,0,0,0" Orientation="Horizontal">
           <TextBlock Text="{DynamicResource Text.Statistics.TopAuthors}"
                      FontSize="14"
@@ -231,7 +231,7 @@
                     FontFamily="{DynamicResource Fonts.Default}"
                     SecondaryFontFamily="{DynamicResource Fonts.Monospace}"
                     Foreground="{DynamicResource Brush.FG1}"
-                    ClipToBounds="True"/>
+                    ClipToBounds="False"/>
 
         <ContentControl Grid.Row="1"
                         HorizontalAlignment="Center" VerticalAlignment="Top"
